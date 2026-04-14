@@ -27,6 +27,7 @@ const AdminSubcategoryPhoto = lazy(() => import('./components/admin/AdminSubcate
 const AdminPrintProducts = lazy(() => import('./components/admin/AdminPrintProducts'));
 const LegalPage = lazy(() => import('./views/LegalPage'));
 const SubCategoryPage = lazy(() => import('./views/SubCategoryPage'));
+const AdminBanners = lazy(() => import('./components/admin/AdminBanners'));
 
 function App() {
   return (
@@ -58,6 +59,7 @@ function App() {
                     {/* Admin Routes */}
                     <Route path="/admin/login" element={<AdminLogin />} />
                     <Route path="/admin" element={<AdminLayout />}>
+                      <Route path="banners" element={<AdminBanners />} />
                       <Route path="dashboard" element={<AdminDashboard />} />
                       <Route path="products" element={<AdminProducts />} />
                       <Route path="orders" element={<AdminOrders />} />

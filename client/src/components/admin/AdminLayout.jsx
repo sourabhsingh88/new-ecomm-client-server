@@ -38,6 +38,7 @@ const AdminLayout = () => {
         navItems.push({ name: 'Delivery Guys', path: '/admin/delivery', icon: '🛵' });
         navItems.push({ name: 'Parcels', path: '/admin/parcels', icon: '📬' });
         navItems.push({ name: 'Print Products', path: '/admin/print-products', icon: '🖨️' });
+        navItems.push({ name: 'Banners', path: '/admin/banners', icon: '🎯' });
     } else if (admin?.role === 'PARCEL_MANAGER') {
         navItems = [
             { name: 'Dashboard', path: '/admin/dashboard', icon: '📊' },

@@ -27,14 +27,19 @@ export class AuthService {
     private config: ConfigService,
     private cache: RedisCacheService,
   ) {
+
     let phoneParam = this.config.get<string>('SUPER_ADMIN_PHONE', '');
     this.superAdminPhone = phoneParam.replace(/^["']|["']$/g, '');
-    
+
     let pinParam = this.config.get<string>('SUPER_ADMIN_PIN', '');
     const cleanPin = pinParam.replace(/^["']|["']$/g, '');
     // Pre-hash the pin synchronously at startup for comparison later
     this.superAdminPinHash = cleanPin ? bcrypt.hashSync(cleanPin, 10) : '';
+    console.log("RAW PIN ENV:", pinParam);
+    console.log("CLEAN PIN:", cleanPin);
+    console.log("HASH EXISTS:", !!this.superAdminPinHash);
   }
+
 
   async sendOtp(dto: SendOtpDto) {
     // Rate limit: max 5 OTP requests per phone per 15 minutes
@@ -47,11 +52,12 @@ export class AuthService {
     try {
       await this.smsService.sendOtp(dto.phone);
       return { message: 'OTP sent successfully' };
-    } catch (error) {
-      this.logger.error(`OTP Sending failed: ${error.message}`, error.stack);
-      throw new BadRequestException(
-        error.message || 'Failed to send OTP. Please try again later.',
-      );
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        this.logger.error(`OTP Sending failed: ${error.message}`, error.stack);
+      } else {
+        this.logger.error('OTP Sending failed: Unknown error');
+      }
     }
   }
 
@@ -62,7 +68,7 @@ export class AuthService {
       throw new UnauthorizedException('Invalid OTP');
     }
 
-    // Find or create user
+    // Find or create use
     let user = await this.prisma.user.findUnique({
       where: { phone: dto.phone },
     });

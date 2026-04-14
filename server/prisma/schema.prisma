@@ -14,6 +14,12 @@ enum Role {
   ADMIN
 }
 
+model Banner {
+  id        String   @id @default(uuid())
+  imageUrl  String
+  createdAt DateTime @default(now())
+}
+
 enum OrderStatus {
   PENDING
   CONFIRMED

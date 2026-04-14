@@ -21,11 +21,15 @@ import { SmsModule } from './sms/sms.module';
 import { ParcelModule } from './parcel/parcel.module';
 import { PrintModule } from './print/print.module';
 import { SseModule } from './sse/sse.module';
+import { BannerAdminController } from './banner/banner.controller';
 
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
     ThrottlerModule.forRoot([
       { name: 'short', ttl: 1000, limit: 5 },
       { name: 'medium', ttl: 10000, limit: 30 },
@@ -52,7 +56,7 @@ import { SseModule } from './sse/sse.module';
     SseModule,
 
   ],
-  controllers: [AppController],
+  controllers: [AppController , BannerAdminController],
   providers: [AppService],
 })
 export class AppModule { }
